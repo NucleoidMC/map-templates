@@ -202,6 +202,10 @@ public final class MapTemplateSerializer {
 
         var regionList = new ListTag();
         for (var region : metadata.regions) {
+            if (!region.getBounds().intersects(template.bounds)) {
+                continue;
+            }
+
             regionList.add(region.serialize(new CompoundTag()));
         }
         root.put("regions", regionList);
